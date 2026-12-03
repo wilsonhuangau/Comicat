@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comicat · Read manga on your Switch</title>
+<meta name="description" content="Comicat is a manga reader for the Switch, with a borealis UI and a core written in Rust. It supports paged and webtoon reading, portrait reading, touch and stick controls, and offline downloads. Comicat ships no manga sources: sources are plugins that you install yourself.">
+<meta property="og:title" content="Comicat · Read manga on your Switch">
+<meta property="og:description" content="Comicat is a manga reader for the Switch, with a borealis UI and a core written in Rust. It supports paged and webtoon reading, portrait reading, touch and stick controls, and offline downloads. Comicat ships no manga sources: sources are plugins that you install yourself.">
+<meta name="theme-color" content="#141418">
+<link rel="alternate" hreflang="zh-CN" href="https://wilsonhuangau.github.io/Comicat/">
+<link rel="alternate" hreflang="en" href="https://wilsonhuangau.github.io/Comicat/en/">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{--accent:#A99BE0}</style>
+</head>
+<body id="top" data-repo="wilsonhuangau/Comicat">
+<nav class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="../assets/logo.svg" alt="" width="28" height="28">Comicat<span>漫猫</span></a>
+  <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#help">Help</a><a href="#changelog">Changelog</a><a class="lang" href="../" hreflang="zh-CN">中文</a><a href="https://github.com/wilsonhuangau/Comicat">GitHub</a></div>
+</div></nav>
+
+<header class="hero wrap">
+  <img class="icon" src="../assets/logo.svg" alt="Comicat" width="128" height="128">
+  <h1>Comicat<span>漫猫</span></h1>
+  <p class="tagline">Read manga on your Switch</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/wilsonhuangau/Comicat/releases/latest">Download latest <span data-latest></span></a>
+    <a class="btn" href="https://github.com/wilsonhuangau/Comicat">View on GitHub</a>
+  </div>
+  <p class="intro">Comicat is a manga reader for the Switch, with a borealis UI and a core written in Rust. It supports paged and webtoon reading, portrait reading, touch and stick controls, and offline downloads. Comicat ships no manga sources: sources are plugins that you install yourself.</p>
+  <div class="device"><img src="../assets/banner.png" alt="Comicat"></div>
+</header>
+
+<section id="features" class="wrap">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Source plugins</h3><p>No sources built in. Install source plugins (WebAssembly) from a source repo you enter yourself, or write your own with the public SDK; popular, latest, search, sorting and infinite scrolling.</p></div>
+    <div class="card"><h3>Three reading modes</h3><p>Right-to-left or left-to-right pages, or continuous webtoon scrolling; the next chapter follows automatically.</p></div>
+    <div class="card"><h3>Portrait reading</h3><p>Rotate the page 90° / 270°; buttons, sticks and touch rotate with it.</p></div>
+    <div class="card"><h3>Zoom and crop</h3><p>Fit screen / fit width / 2x, automatic white-border cropping and splitting of wide spreads.</p></div>
+    <div class="card"><h3>Touch gestures</h3><p>Swipe or tap the edges to turn pages, double-tap to zoom, inertial scrolling in webtoon mode.</p></div>
+    <div class="card"><h3>Library and history</h3><p>Favourite manga, check for updates in one go, and resume from the page where you stopped.</p></div>
+    <div class="card"><h3>Offline downloads</h3><p>Download one chapter or everything up to the latest, and read without a network.</p></div>
+    <div class="card"><h3>Online update and crash reports</h3><p>Checks for new versions and verifies them before installing; after an unexpected exit you can upload a privacy-scrubbed report.</p></div>
+  </div>
+</section>
+
+
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <ol class="steps"><li>Download <code>Comicat.nro</code> from <a href="https://github.com/wilsonhuangau/Comicat/releases/latest">Releases</a>.</li><li>Copy it to <code>/switch/Comicat/Comicat.nro</code> on the SD card.</li><li>Open Comicat from hbmenu. Holding R while launching any game (full mode) gives it more memory and faster loading.</li></ol>
+  <p class="dim">Full instructions are in the <a href="https://github.com/wilsonhuangau/Comicat/blob/main/README.en.md">README</a>; to build from source, see the <a href="https://github.com/wilsonhuangau/Comicat/blob/main/docs/DEVELOPMENT.md">development docs</a> (in Chinese).</p>
+</section>
+
+<section id="help" class="wrap">
+  <h2>Help</h2>
+  <h3>Controls</h3>
+  <div class="table"><table><thead><tr><th>Where</th><th>Button</th><th>Action</th></tr></thead><tbody>
+    <tr><td>Lists</td><td><kbd>A / B</kbd></td><td>Open / back</td></tr>
+    <tr><td>Library</td><td><kbd>X / Y</kbd></td><td>Remove from library / check for updates</td></tr>
+    <tr><td>Browse</td><td><kbd>X</kbd></td><td>Favourite</td></tr>
+    <tr><td>Manga page</td><td><kbd>A / X / Y</kbd></td><td>Read / download menu / mark as read</td></tr>
+    <tr><td>Reader</td><td><kbd>← / →</kbd></td><td>Turn page (direction follows the reading mode)</td></tr>
+    <tr><td>Reader</td><td><kbd>L / R</kbd></td><td>Next page (webtoon: next screen)</td></tr>
+    <tr><td>Reader</td><td><kbd>ZL / ZR</kbd></td><td>Previous page (webtoon: previous screen)</td></tr>
+    <tr><td>Reader</td><td><kbd>Y</kbd></td><td>Change zoom</td></tr>
+    <tr><td>Reader</td><td><kbd>Click left stick</kbd></td><td>Menu: page, mode, chapter, rotation</td></tr>
+    <tr><td>Reader</td><td><kbd>B</kbd></td><td>Exit (progress is saved)</td></tr>
+  </tbody></table></div>
+  <h3>FAQ</h3>
+  <div class="faq">
+    <details><summary>No sources the first time?</summary><p>Comicat ships no sources. Enter a source repo URL (a folder with index.json, or a GitHub repo URL) under Settings → Sources and install from it, or put .wasm source files in /switch/Comicat/plugins/. Only use content sources you have the right to access.</p></details>
+    <details><summary>A source won't open?</summary><p>The site may be under maintenance, have moved, or have turned on Cloudflare verification. The Switch has no browser engine and cannot pass such checks, so Comicat shows the error the site returned.</p></details>
+    <details><summary>How do I read with the Switch upright?</summary><p>In the reader, click the left stick to open the menu and set rotation to 90° (right Joy-Con at the bottom) or 270°.</p></details>
+    <details><summary>What does a crash report contain?</summary><p>Nothing is sent until you tap "Upload": the version, system version, crash location and recent log lines (private data removed). Reports are public in GitHub Issues.</p></details>
+  </div>
+  <p class="dim">Can't find an answer? <a href="https://github.com/wilsonhuangau/Comicat/issues">Open an issue on GitHub</a>.</p>
+</section>
+
+<section id="changelog" class="wrap">
+  <h2>Changelog</h2>
+  <div class="releases" data-releases><p class="dim">Loading GitHub Releases…</p></div>
+  <p class="dim"><a href="https://github.com/wilsonhuangau/Comicat/blob/main/CHANGELOG.md">Full changelog</a> · <a href="https://github.com/wilsonhuangau/Comicat/blob/main/THIRD_PARTY.md">Third-party components and licenses</a></p>
+</section>
+
+<section id="series" class="wrap">
+  <h2>The NX Zoo series</h2>
+  <p class="lead">Switch homebrew apps with one design and one feel.</p>
+  <div class="series">
+    <a class="app" href="https://wilsonhuangau.github.io/VidFox/en/" style="--accent:#E07F52">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/VidFox/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>VidFox <span>影狐</span></b><small>Anime, movies and TV shows on your Switch</small></div></a>
+    <a class="app current" href="#top" style="--accent:#A99BE0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/Comicat/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>Comicat <span>漫猫</span></b><small>Read manga on your Switch</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/NiuTV/en/" style="--accent:#8EAEDC">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/NiuTV/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>NiuTV <span>牛影</span></b><small>Watch the movies and shows on your fnOS NAS from your Switch</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/SaveSquirrel/en/" style="--accent:#93C2A0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/SaveSquirrel/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>SaveSquirrel <span>囤囤鼠</span></b><small>Your own Switch cloud saves, plus a Steam-like game library</small></div></a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Comicat is only a reader. It does not include, provide or store any manga or manga source; content comes from source plugins installed by the user, has nothing to do with this project, and belongs to its authors and publishers. Not affiliated with Nintendo or any manga site.<br>Open source under the Apache-2.0 license.</p>
+  <p class="dim">NX Zoo · Nintendo Switch homebrew series · <a href="https://wilsonhuangau.github.io/nx-zoo/en/">Series home</a> · <a href="https://github.com/wilsonhuangau">GitHub</a> · <a href="../" hreflang="zh-CN">中文</a></p>
+</footer>
+<script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
+(function () {
+  const repo = document.body.dataset.repo;
+  const en = document.documentElement.lang === 'en';
+  const T = en
+    ? { pre: ' · pre-release', none: 'No releases yet.', fail: 'Could not load GitHub Releases right now; see the full changelog.' }
+    : { pre: ' · 预览版', none: '还没有发布版本。', fail: '暂时无法读取 GitHub Releases，请查看完整更新日志。' };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
+  function md(src) {
+    const out = [];
+    let list = false;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    for (const raw of String(src || '').split(/\r?\n/)) {
+      const line = raw.trimEnd();
+      const li = /^\s*[-*] (.*)/.exec(line);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); continue; }
+      if (list) { out.push('</ul>'); list = false; }
+      const h = /^#{1,6} (.*)/.exec(line);
+      if (h) out.push('<h4>' + inline(h[1]) + '</h4>');
+      else if (line) out.push('<p>' + inline(line) + '</p>');
+    }
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  if (repo) {
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const box = document.querySelector('[data-releases]');
+        const latest = document.querySelector('[data-latest]');
+        const rel = list.filter((x) => !x.draft);
+        if (latest && rel[0]) latest.textContent = rel[0].tag_name;
+        if (!box) return;
+        if (!rel.length) { box.innerHTML = '<p class="dim center">' + T.none + '</p>'; return; }
+        box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? T.pre : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+      })
+      .catch(() => {
+        const box = document.querySelector('[data-releases]');
+        if (box) box.innerHTML = '<p class="dim center">' + T.fail + '</p>';
+      });
+  }
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('[data-zoom]');
+    if (img) {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = '<img src="' + img.src + '" alt="">';
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.zoom').forEach((z) => z.remove()); });
+})();
+</script>
+</body>
+</html>
