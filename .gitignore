@@ -1,0 +1,9 @@
+build-*/
+build-switch.log
+.DS_Store
+rust/target/
+library/curl-switch/
+library/mbedtls-switch/
+release/
+resources/font/switch_font.ttf
+resources/font/switch_icons.ttf

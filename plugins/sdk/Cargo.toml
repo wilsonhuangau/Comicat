@@ -1,0 +1,16 @@
+[package]
+name = "comicat-plugin"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "SDK for Comicat (漫猫) source plugins: write a manga source in Rust, build it for wasm32-unknown-unknown"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# GB18030 / GBK helpers in `net` (older Chinese sites).
+encoding_rs = { version = "0.8", optional = true }
+
+[features]
+default = []
+gb = ["dep:encoding_rs"]

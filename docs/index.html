@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>漫猫 Comicat · 在 Switch 上看漫画</title>
+<meta name="description" content="漫猫是一款 Switch 漫画阅读器，界面基于 borealis，核心用 Rust 编写。支持翻页和条漫，可以竖屏阅读，支持触屏和摇杆，能离线下载。漫猫本身不内置任何漫画源，漫画源以插件形式由用户自行安装。">
+<meta property="og:title" content="漫猫 Comicat · 在 Switch 上看漫画">
+<meta property="og:description" content="漫猫是一款 Switch 漫画阅读器，界面基于 borealis，核心用 Rust 编写。支持翻页和条漫，可以竖屏阅读，支持触屏和摇杆，能离线下载。漫猫本身不内置任何漫画源，漫画源以插件形式由用户自行安装。">
+<meta name="theme-color" content="#141418">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{--accent:#A99BE0}</style>
+</head>
+<body id="top" data-repo="wilsonhuangau/Comicat">
+<nav class="bar"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="28" height="28">漫猫<span>Comicat</span></a>
+  <div class="links"><a href="#features">功能</a><a href="#install">安装</a><a href="#help">帮助</a><a href="#changelog">更新日志</a><a href="https://github.com/wilsonhuangau/Comicat">GitHub</a></div>
+</div></nav>
+
+<header class="hero wrap">
+  <img class="icon" src="assets/logo.svg" alt="漫猫" width="128" height="128">
+  <h1>漫猫<span>Comicat</span></h1>
+  <p class="tagline">在 Switch 上看漫画</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/wilsonhuangau/Comicat/releases/latest">下载最新版 <span data-latest></span></a>
+    <a class="btn" href="https://github.com/wilsonhuangau/Comicat">在 GitHub 上查看</a>
+  </div>
+  <p class="intro">漫猫是一款 Switch 漫画阅读器，界面基于 borealis，核心用 Rust 编写。支持翻页和条漫，可以竖屏阅读，支持触屏和摇杆，能离线下载。漫猫本身不内置任何漫画源，漫画源以插件形式由用户自行安装。</p>
+  <div class="device"><img src="assets/banner.png" alt="漫猫"></div>
+</header>
+
+<section id="features" class="wrap">
+  <h2>功能</h2>
+  <div class="grid">
+    <div class="card"><h3>漫画源插件</h3><p>不内置任何漫画源。从你自己填写的源仓库安装源插件（WebAssembly），也可以用公开的 SDK 自己写；热门、最新、搜索、排序，无限加载。</p></div>
+    <div class="card"><h3>三种阅读模式</h3><p>从右往左、从左往右翻页，或条漫连续滚动；看完自动接下一话。</p></div>
+    <div class="card"><h3>竖屏阅读</h3><p>画面旋转 90° / 270°，按键、摇杆和触屏都跟着旋转。</p></div>
+    <div class="card"><h3>缩放与裁边</h3><p>适应屏幕 / 宽度 / 2 倍，自动裁掉白边、拆分横向跨页。</p></div>
+    <div class="card"><h3>触屏手势</h3><p>滑动翻页、点击边缘翻页、双击缩放、条漫惯性滚动。</p></div>
+    <div class="card"><h3>书架与历史</h3><p>收藏漫画、一键检查更新，历史记录从上次的页码继续。</p></div>
+    <div class="card"><h3>离线下载</h3><p>下载单话或一直下到最新，断网也能看。</p></div>
+    <div class="card"><h3>在线更新与崩溃报告</h3><p>自动检查新版本并校验安装；意外退出后可上传去隐私的报告。</p></div>
+  </div>
+</section>
+
+
+
+<section id="install" class="wrap">
+  <h2>安装</h2>
+  <ol class="steps"><li>在 <a href="https://github.com/wilsonhuangau/Comicat/releases/latest">Releases</a> 下载 <code>Comicat.nro</code>。</li><li>复制到 SD 卡的 <code>/switch/Comicat/Comicat.nro</code>。</li><li>在 hbmenu 里打开漫猫。建议按住 R 键启动任意游戏进入完整模式，内存更多、加载更快。</li></ol>
+  <p class="dim">完整说明见 <a href="https://github.com/wilsonhuangau/Comicat#readme">README</a>；从源码构建见 <a href="https://github.com/wilsonhuangau/Comicat/blob/main/docs/DEVELOPMENT.md">开发文档</a>。</p>
+</section>
+
+<section id="help" class="wrap">
+  <h2>使用帮助</h2>
+  <h3>按键</h3>
+  <div class="table"><table><thead><tr><th>位置</th><th>按键</th><th>作用</th></tr></thead><tbody>
+    <tr><td>列表</td><td><kbd>A / B</kbd></td><td>打开 / 返回</td></tr>
+    <tr><td>书架</td><td><kbd>X / Y</kbd></td><td>移出书架 / 检查更新</td></tr>
+    <tr><td>浏览</td><td><kbd>X</kbd></td><td>收藏</td></tr>
+    <tr><td>漫画页</td><td><kbd>A / X / Y</kbd></td><td>阅读 / 下载菜单 / 标记已读</td></tr>
+    <tr><td>阅读器</td><td><kbd>← / →</kbd></td><td>翻页（方向跟随阅读模式）</td></tr>
+    <tr><td>阅读器</td><td><kbd>L / R</kbd></td><td>下一页（条漫：下一屏）</td></tr>
+    <tr><td>阅读器</td><td><kbd>ZL / ZR</kbd></td><td>上一页（条漫：上一屏）</td></tr>
+    <tr><td>阅读器</td><td><kbd>Y</kbd></td><td>切换缩放</td></tr>
+    <tr><td>阅读器</td><td><kbd>按下左摇杆</kbd></td><td>菜单：页码、模式、章节、旋转</td></tr>
+    <tr><td>阅读器</td><td><kbd>B</kbd></td><td>退出（保存进度）</td></tr>
+  </tbody></table></div>
+  <h3>常见问题</h3>
+  <div class="faq">
+    <details><summary>第一次打开没有漫画源？</summary><p>漫猫不内置任何源。在 设置 → 漫画源 填入源仓库地址（含 index.json 的目录或 GitHub 仓库地址）再安装，或把 .wasm 源文件放到 /switch/Comicat/plugins/。请只使用你有权访问的内容来源。</p></details>
+    <details><summary>某个漫画源打不开？</summary><p>站点可能在维护、换域名或开启了 Cloudflare 验证。Switch 上没有浏览器内核，无法通过这类验证，漫猫会显示网站返回的错误。</p></details>
+    <details><summary>怎么竖着拿 Switch 看？</summary><p>在阅读器里按下左摇杆打开菜单，把旋转改成 90°（右手柄在下）或 270°。</p></details>
+    <details><summary>崩溃报告会上传什么？</summary><p>只有点「上传」后才发送：版本号、系统版本、崩溃位置和最近日志（已去掉隐私信息），公开在 GitHub Issues。</p></details>
+  </div>
+  <p class="dim">没有找到答案？<a href="https://github.com/wilsonhuangau/Comicat/issues">在 GitHub 提交问题</a>。</p>
+</section>
+
+<section id="changelog" class="wrap">
+  <h2>更新日志</h2>
+  <div class="releases" data-releases><p class="dim">正在读取 GitHub Releases…</p></div>
+  <p class="dim"><a href="https://github.com/wilsonhuangau/Comicat/blob/main/CHANGELOG.md">完整更新日志</a> · <a href="https://github.com/wilsonhuangau/Comicat/blob/main/THIRD_PARTY.md">第三方组件与许可证</a></p>
+</section>
+
+<section id="series" class="wrap">
+  <h2>NX Zoo 系列</h2>
+  <p class="lead">同一套设计、同一种手感的 Switch 自制软件。</p>
+  <div class="series">
+    <a class="app" href="https://wilsonhuangau.github.io/VidFox/" style="--accent:#E07F52">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/VidFox/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>影狐 <span>VidFox</span></b><small>在 Switch 上看动漫、电影和电视剧</small></div></a>
+    <a class="app current" href="#top" style="--accent:#A99BE0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/Comicat/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>漫猫 <span>Comicat</span></b><small>在 Switch 上看漫画</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/NiuTV/" style="--accent:#8EAEDC">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/NiuTV/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>牛影 <span>NiuTV</span></b><small>在 Switch 上看飞牛 NAS 里的电影和剧集</small></div></a>
+    <a class="app" href="https://wilsonhuangau.github.io/SaveSquirrel/" style="--accent:#93C2A0">
+      <img src="https://raw.githubusercontent.com/wilsonhuangau/SaveSquirrel/main/docs/assets/logo.svg" alt="" width="64" height="64" loading="lazy">
+      <div><b>囤囤鼠 <span>SaveSquirrel</span></b><small>自己的 Switch 云存档，再加一个像 Steam 一样的游戏库</small></div></a>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>漫猫只是阅读器，不内置、不提供、不存储任何漫画或漫画源；内容来自用户自行安装的源插件，与本项目无关，版权归原作者和出版方所有。与任天堂及各漫画网站无关。<br>以 Apache-2.0 许可证开源。</p>
+  <p class="dim">NX Zoo · Nintendo Switch 自制软件系列 · <a href="https://wilsonhuangau.github.io/nx-zoo/">系列主页</a> · <a href="https://github.com/wilsonhuangau">GitHub</a></p>
+</footer>
+<script>// NX Zoo product pages: latest version on the download button, release notes from GitHub, lightbox.
+(function () {
+  const repo = document.body.dataset.repo;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Tiny Markdown subset for release notes: headings, bullet lists, bold, code, links.
+  function md(src) {
+    const out = [];
+    let list = false;
+    const inline = (t) => esc(t)
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>');
+    for (const raw of String(src || '').split(/\r?\n/)) {
+      const line = raw.trimEnd();
+      const li = /^\s*[-*] (.*)/.exec(line);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); continue; }
+      if (list) { out.push('</ul>'); list = false; }
+      const h = /^#{1,6} (.*)/.exec(line);
+      if (h) out.push('<h4>' + inline(h[1]) + '</h4>');
+      else if (line) out.push('<p>' + inline(line) + '</p>');
+    }
+    if (list) out.push('</ul>');
+    return out.join('');
+  }
+  if (repo) {
+    fetch('https://api.github.com/repos/' + repo + '/releases?per_page=5', { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((list) => {
+        const box = document.querySelector('[data-releases]');
+        const latest = document.querySelector('[data-latest]');
+        const rel = list.filter((x) => !x.draft);
+        if (latest && rel[0]) latest.textContent = rel[0].tag_name;
+        if (!box) return;
+        if (!rel.length) { box.innerHTML = '<p class="dim center">还没有发布版本。</p>'; return; }
+        box.innerHTML = rel.map((x) => '<div class="release"><h3><a href="' + x.html_url + '">' + esc(x.name || x.tag_name) + '</a><small>' +
+          esc((x.published_at || '').slice(0, 10)) + (x.prerelease ? ' · 预览版' : '') + '</small></h3><div class="body">' + md(x.body) + '</div></div>').join('');
+      })
+      .catch(() => {
+        const box = document.querySelector('[data-releases]');
+        if (box) box.innerHTML = '<p class="dim center">暂时无法读取 GitHub Releases，请查看完整更新日志。</p>';
+      });
+  }
+  document.addEventListener('click', (e) => {
+    const img = e.target.closest('[data-zoom]');
+    if (img) {
+      const z = document.createElement('div');
+      z.className = 'zoom';
+      z.innerHTML = '<img src="' + img.src + '" alt="">';
+      z.addEventListener('click', () => z.remove());
+      document.body.appendChild(z);
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.zoom').forEach((z) => z.remove()); });
+})();
+</script>
+</body>
+</html>
