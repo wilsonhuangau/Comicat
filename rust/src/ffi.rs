@@ -58,6 +58,12 @@ pub unsafe extern "C" fn yomi_init(data_dir: *const c_char, cacert_path: *const 
     init(&dir, if ca.is_empty() { None } else { Some(&ca) });
 }
 
+/// How long after start the housekeeping jobs wait. Run at once, they stat every file in
+/// cache/img (1000+ on a used console) and refresh every favourite through the source plugins
+/// while borealis creates the window and reads romfs from the same SD card: the window took
+/// 2.2 s to appear instead of ~0.1 s (Comicat log, 2026-12-03).
+const HOUSEKEEPING_DELAY_MS: u32 = if cfg!(test) { 0 } else { 8000 };
+
 pub fn init(data_dir: &str, cacert: Option<&str>) {
     if !data_dir.is_empty() {
         storage::set_data_root(data_dir);
@@ -73,9 +79,10 @@ pub fn init(data_dir: &str, cacert: Option<&str>) {
     plugin::load_all();
     downloads::init();
     pool::general(|| {
+        host::sleep_ms(HOUSEKEEPING_DELAY_MS);
         cache::evict();
+        offline::keep_library();
     });
-    offline::keep_library();
 }
 
 // ---------- request registry ----------------------------------------------------------------

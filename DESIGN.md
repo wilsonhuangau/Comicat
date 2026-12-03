@@ -94,7 +94,7 @@ of the body (`net::parse_error` in the SDK), never an empty list.
 - **Image cache**: `image(source, url)` downloads with `source.image_headers(url)` into
   `<data>/cache/img/<fnv64(url)>.<ext>` (write to `.part`, then rename) and returns the path. If
   the file is already cached it returns at once. LRU eviction by mtime once the cache passes
-  300 MB, checked at startup and every 50 writes. Its own pool of 4 workers. Covers and pages
+  300 MB, checked 8 s after startup and every 50 writes. Its own pool of 4 workers. Covers and pages
   share it.
 - **Stores** (JSON files in the data dir, written atomically via `.tmp` + rename):
   - `library.json`: favourites `{source,url,title,cover,added_at,last_chapter_count}`
@@ -115,7 +115,7 @@ of the body (`net::parse_error` in the SDK), never an empty list.
   and returned (with `offline: true`) when the source fails; a manga with downloads but no copy
   gets a page built from its download records. Favourites are saved on `library_add` and at
   start; covers of favourites and downloads are never evicted or cleared.
-- **Library update check**: at startup (`offline::keep_library`, every favourite), on `library_refresh` (Y on 书架, serially, rate limited) and whenever `details` loads
+- **Library update check**: 8 s after startup (`offline::keep_library`, every favourite; with the startup eviction it is held back so it does not compete with window creation for the SD card: run at once they made the window take 2.2 s instead of ~0.1 s), on `library_refresh` (Y on 书架, serially, rate limited) and whenever `details` loads
   online, the chapter list is saved. `library_updates` lists favourites that have history with
   `unwatched` = chapters of the same group newer than the history chapter. Opening the manga
   does not clear it; reading the newest chapter does.
