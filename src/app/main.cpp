@@ -18,6 +18,15 @@
 #ifdef __SWITCH__
 #include <sys/stat.h>
 #include <switch.h>
+#elif defined(__PSV__)
+#include <sys/stat.h>
+extern "C" {
+// Extended memory mode (ATTRIBUTE2=12 in CMakeLists): newlib's heap, the default pthread stack and
+// the libc heap that the GLES driver allocates from. After wiliwili's PSV build.
+unsigned int _newlib_heap_size_user = 220 * 1024 * 1024;
+unsigned int _pthread_stack_default_user = 2 * 1024 * 1024;
+unsigned int sceLibcHeapSize = 24 * 1024 * 1024;
+}
 #else
 #include <GLFW/glfw3.h>
 #endif
@@ -49,9 +58,13 @@ int main(int argc, char* argv[]) {
         }
     }
 
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(__PSV__)
     // No console on the Switch: keep a log on the SD card (flushed per line).
+#ifdef __SWITCH__
     mkdir("sdmc:/switch", 0777);
+#else
+    mkdir("ux0:data", 0777);
+#endif
     mkdir(yomi::dataRoot().c_str(), 0777);
     // Keep the previous run's log for crash reports (the user usually relaunches right away).
     remove((yomi::dataRoot() + "/log_prev.txt").c_str());
@@ -63,7 +76,11 @@ int main(int argc, char* argv[]) {
         brls::Logger::setLogOutput(lf);
         brls::Logger::setLogLevel(brls::LogLevel::LOG_DEBUG);
     }
+#ifdef __SWITCH__
     brls::Logger::info("Comicat {} start, applet type {}", yomi::versionLabel(), (int)appletGetAppletType());
+#else
+    brls::Logger::info("Comicat {} start (PS Vita)", yomi::versionLabel());
+#endif
 #endif
     nxzoo::init({"Comicat", "漫猫", YOMI_VERSION, yomi::versionLabel(), yomi::dataRoot(), nxzoo::nroPathFromArgs(argc, argv),
                  {"log_prev.txt"}});
@@ -81,7 +98,7 @@ int main(int argc, char* argv[]) {
     }
     brls::Application::createWindow("Comicat");
     exitguard::install(yomi::dataRoot() + "/exit_hang.txt");
-#ifndef __SWITCH__
+#if !defined(__SWITCH__) && !defined(__PSV__)
     // Start with the OS input method off, otherwise a CJK IME swallows the letter keys that
     // stand in for gamepad buttons. borealis turns it on again while its text dialog is open.
     if (GLFWwindow* w = glfwGetCurrentContext()) glfwSetInputMode(w, GLFW_IME, GLFW_FALSE);
@@ -105,6 +122,8 @@ int main(int argc, char* argv[]) {
     // borealis sets NoSuspend (keep running on HOME / sleep), which kept the console half-awake
     // at ~3 W instead of sleeping (seen with VidFox 2026-12-01). Let the system suspend us.
     appletSetFocusHandlingMode(AppletFocusHandlingMode_SuspendHomeSleep);
+#elif defined(__PSV__)
+    brls::Application::setIdleRendering(true);
 #endif
     powerLogStart([] { return std::string(ReaderView::anyOpen() ? "reading" : "menu"); });
     // The core's async requests are polled once per frame.

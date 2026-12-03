@@ -30,6 +30,7 @@ set(PACKAGE_NAME "com.nxzoo.comicat")
 set(PROJECT_AUTHOR "NX Zoo")
 set(PROJECT_TITLE "漫猫")
 set(PROJECT_TITLEID "0x05a7d10000000000")
+set(VITA_TITLEID "NXZO00002")  # PS Vita: 4 letters + 5 digits (VidFox 1, Comicat 2, NiuTV 3)
 set(PROJECT_ICON ${CMAKE_CURRENT_SOURCE_DIR}/resources/icon/comicat.jpg)
 set(PROJECT_RESOURCES ${CMAKE_CURRENT_SOURCE_DIR}/resources)
 
@@ -38,7 +39,12 @@ add_subdirectory(${BOREALIS_LIBRARY} borealis)
 
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(CURL REQUIRED libcurl)
+if (PLATFORM_PSV)
+    include(psv/nxzoo_psv.cmake)
+    set(CURL_STATIC_LDFLAGS ${NXZOO_PSV_CURL_LIBS})
+else ()
+    pkg_check_modules(CURL REQUIRED libcurl)
+endif ()
 pkg_check_modules(XML2 REQUIRED libxml-2.0)
 pkg_check_modules(WEBP REQUIRED libwebp)
 
@@ -56,7 +62,11 @@ if (YOMI_STUB_CORE)
 else ()
     # The core is the Rust crate in rust/ (yomi-core), built as a static library. Switch: nightly
     # cargo with -Zbuild-std (tools/docker image).
-    if (PLATFORM_SWITCH)
+    if (PLATFORM_PSV)
+        # The vita image has no Rust: tools/build_psv.sh builds this first in the nxzoo-build image.
+        set(RUST_TARGET armv7-sony-vita-newlibeabihf)
+        set(RUST_LIB ${RUST_DIR}/target/${RUST_TARGET}/release/libyomi_core.a)
+    elseif (PLATFORM_SWITCH)
         set(RUST_TARGET aarch64-nintendo-switch-freestanding)
         set(RUST_LIB ${RUST_DIR}/target/${RUST_TARGET}/release/libyomi_core.a)
         set(RUST_CMD cargo build --release -Zbuild-std=core,alloc --target ${RUST_TARGET})
@@ -65,6 +75,9 @@ else ()
         set(RUST_CMD cargo build --release)
     endif ()
     file(GLOB_RECURSE RUST_SRC CONFIGURE_DEPENDS ${RUST_DIR}/src/*.rs)
+    if (PLATFORM_PSV)
+        add_custom_target(yomi_core_rust)
+    else ()
     add_custom_command(OUTPUT ${RUST_LIB}
             COMMAND ${RUST_CMD}
             WORKING_DIRECTORY ${RUST_DIR}
@@ -72,6 +85,7 @@ else ()
             COMMENT "Building the Rust core (yomi-core)"
             USES_TERMINAL)
     add_custom_target(yomi_core_rust DEPENDS ${RUST_LIB})
+    endif ()
 endif ()
 if (PLATFORM_SWITCH)
     list(APPEND MAIN_SRC ${BOREALIS_LIBRARY}/lib/platforms/switch/switch_wrapper.c)
@@ -99,7 +113,12 @@ elseif (EXISTS ${RUST_DIR}/include/yomi_core.h)
     target_compile_definitions(${PROJECT_NAME} PRIVATE YOMI_REAL_HEADER=1)
 endif ()
 
-if (PLATFORM_SWITCH)
+if (PLATFORM_PSV)
+    # vitasdk's curl (mbedTLS), libxml2 and libwebp.
+    nxzoo_psv_strip_pthread(WEBP_STATIC_LDFLAGS XML2_STATIC_LDFLAGS)
+    target_link_libraries(${PROJECT_NAME} PRIVATE ${RUST_LIB} ${WEBP_STATIC_LDFLAGS} ${CURL_STATIC_LDFLAGS}
+            ${XML2_STATIC_LDFLAGS} ${NXZOO_PSV_SYSTEM_LIBS})
+elseif (PLATFORM_SWITCH)
     # Static link: use the full dependency lists from pkg-config --static.
     # tools/build_curl_switch.sh builds curl on mbedTLS: devkitPro's curl goes through the system
     # ssl service, which allows ~8 connections per app ("SSL connect error" past that).
@@ -150,4 +169,6 @@ elseif (PLATFORM_SWITCH)
             COMMAND ${NX_ELF2NRO_EXE} ${PROJECT_NAME}.elf ${PROJECT_NAME}.nro --icon=${PROJECT_ICON}
                 --nacp=${PROJECT_NAME}.nacp --romfsdir=${CMAKE_BINARY_DIR}/resources
             ALL)
+elseif (PLATFORM_PSV)
+    nxzoo_psv_package(${PROJECT_NAME})
 endif ()

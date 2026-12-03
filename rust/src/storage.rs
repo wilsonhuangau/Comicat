@@ -15,7 +15,12 @@ fn default_root() -> String {
     String::from("sdmc:/switch/Comicat")
 }
 
-#[cfg(not(target_os = "horizon"))]
+#[cfg(target_os = "vita")]
+fn default_root() -> String {
+    String::from("ux0:data/Comicat")
+}
+
+#[cfg(not(any(target_os = "horizon", target_os = "vita")))]
 fn default_root() -> String {
     format!("{}/.comicat", host::getenv("HOME").unwrap_or_else(|| String::from(".")))
 }

@@ -19,7 +19,7 @@
 #include <unistd.h>
 #include <utime.h>
 
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(__PSV__)
 #include <malloc.h>
 #endif
 
@@ -38,7 +38,7 @@ void setLogSink(LogSink sink) { gSink = sink ? sink : stderrSink; }
 extern "C" {
 
 void* yomi_host_aligned_alloc(size_t align, size_t size) {
-#ifdef __SWITCH__
+#if defined(__SWITCH__) || defined(__PSV__)
     return memalign(align, size);
 #else
     void* p = nullptr;
@@ -202,7 +202,11 @@ int yomi_host_list_dir(const char* path, void (*cb)(void*, const char*, int), vo
     if (!d) return -1;
     while (dirent* e = readdir(d)) {
         if (strcmp(e->d_name, ".") == 0 || strcmp(e->d_name, "..") == 0) continue;
+#ifdef __PSV__
+        cb(ctx, e->d_name, SCE_S_ISDIR(e->d_stat.st_mode) ? 1 : 0);  // vitasdk's dirent has no d_type
+#else
         cb(ctx, e->d_name, e->d_type == DT_DIR ? 1 : 0);
+#endif
     }
     closedir(d);
     return 0;

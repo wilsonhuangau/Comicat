@@ -126,7 +126,7 @@ fn aborted() -> bool {
 static INFLIGHT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
 /// Transfers running at once (see `Easy::perform`).
 static ACTIVE: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
-const MAX_ACTIVE: usize = if cfg!(target_os = "horizon") { 12 } else { 32 };
+const MAX_ACTIVE: usize = if cfg!(any(target_os = "horizon", target_os = "vita")) { 12 } else { 32 };
 const CURLE_SSL_CONNECT_ERROR: c_int = 35;
 
 /// Quitting: aborts every transfer and waits up to `timeout_ms` until no thread is inside
@@ -186,8 +186,8 @@ impl Easy {
         }
         if let Some(ca) = CACERT.lock().clone() {
             e.set_str(CURLOPT_CAINFO, &ca);
-        } else if cfg!(target_os = "horizon") {
-            // No CA bundle given: homebrew clients on the Switch skip verification.
+        } else if cfg!(any(target_os = "horizon", target_os = "vita")) {
+            // No CA bundle given: homebrew clients on the Switch (and the Vita) skip verification.
             e.set_long(CURLOPT_SSL_VERIFYPEER, 0);
             e.set_long(CURLOPT_SSL_VERIFYHOST, 0);
         }

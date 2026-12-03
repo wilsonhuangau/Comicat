@@ -25,7 +25,8 @@ pub fn set_low_resource(on: bool) {
 }
 
 pub fn low_resource() -> bool {
-    LOW_RESOURCE.load(SeqCst)
+    // The PS Vita always counts as low on resources (3 cores, about 330 MiB).
+    LOW_RESOURCE.load(SeqCst) || cfg!(target_os = "vita")
 }
 
 pub struct Pool {

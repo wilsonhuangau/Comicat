@@ -25,7 +25,7 @@ struct Alive {
     std::weak_ptr<bool> weak() const { return flag; }
 };
 
-// Data directory: Switch sdmc:/switch/Comicat, desktop $COMICAT_HOME or ~/.comicat.
+// Data directory: Switch sdmc:/switch/Comicat, PS Vita ux0:data/Comicat, desktop $COMICAT_HOME or ~/.comicat.
 std::string dataRoot();
 // Calls yomi_init. Safe to call once, before anything else.
 void init();

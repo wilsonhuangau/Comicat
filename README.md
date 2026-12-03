@@ -50,6 +50,14 @@
 
 以前用过 YomiNX 的话，第一次启动时漫猫会把 `/switch/YomiNX/` 里的书架、历史和下载移到 `/switch/Comicat/`，并删掉旧的 `YomiNX.nro`。
 
+### PS Vita 版（实验性）
+
+漫猫也能编译成 PS Vita 版（参照 wiliwili 的 PSV 移植），**还没在真机上测试过**。需要已破解（HENkaku / Ensō）并装了 VitaShell 的 Vita。
+
+1. 用 `tools/build_psv.sh` 编译出 `build-psv/Comicat.vpk`（暂时没有放进 Releases）。
+2. 把 VPK 复制到 Vita，在 VitaShell 里打开安装。
+3. 数据保存在 `ux0:data/Comicat`。
+
 ## 使用帮助
 
 ### 按键

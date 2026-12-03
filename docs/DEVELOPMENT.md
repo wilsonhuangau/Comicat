@@ -28,6 +28,21 @@ local test images from `tools/stub/images`, regenerate with `tools/stub/gen_imag
 Test hooks: `-d`, `--mode paged_rtl|paged_ltr|webtoon`, `--rotate 0|90|270`, `--reader <source> <manga url> [chapter]`, `--manga <source> <manga url>`, `--source <source id>`.
 Submodule: `git submodule update --init --recursive`; run_mac.sh applies `patches/borealis-desktop-keys.patch`. `patches/borealis-focus-safety.patch` (Box::removeView forgets the removed child as the remembered focus target; without it, navigating back into a list that lost its last-focused row crashes) is also applied in the tree; re-apply it after updating borealis. `patches/borealis-pop-focus.patch` and `patches/borealis-integrity.patch` (from VidFox, apply in that order after the others) are applied too: closing a page moves focus out of it, `~View` clears every borealis pointer to the view (focus, focus stack, deletion pool, remembered focus, touch responders), and `brls::Integrity` checks that state twice a second (at once if the focus points at a deleted view; a full walk costs 3-8 ms on the Switch, too much for every frame) and logs `integrity: …` errors (repairing them) if anything still dangles. `log.txt` is line-buffered (borealis never flushes on the Switch) and `crash_last.txt` starts with an `app:` line naming the build. VidFox has the UI tests for it (`--uitest`).
 
+## PS Vita build (experimental)
+
+After wiliwili's PSV port: same code, `PLATFORM_PSV`, borealis' SDL2 + OpenGL ES 2 (PVR_PSP2) driver.
+
+```sh
+tools/build_psv.sh        # -> build-psv/Comicat.vpk (title id NXZO00002)
+```
+
+- Toolchain: wiliwili's prebuilt image `xfangfang/wiliwili_psv_builder:latest` (vitasdk, SDL2, PVR_PSP2, libmpv 0.36, FFmpeg, curl on mbedTLS, libwebp, libxml2). It is amd64 only; on Apple Silicon it runs under Rosetta (an occasional `internal compiler error: Segmentation fault` is Rosetta: just run it again). The Rust core is built first in the `nxzoo-build` image (`-Zbuild-std=core,alloc --target armv7-sony-vita-newlibeabihf`; the core only needs `core` + `alloc`), then linked in the vita image, which has no Rust. `pool::low_resource()` is always on for the Vita.
+- Packaging is shared: `psv/nxzoo_psv.cmake` and `psv/template.xml.in` come from `nx-zoo/shared` (`tools/sync-shared.sh`); the LiveArea images in `psv/sce_sys` from `nx-zoo/tools/psv_livearea.py`. The VPK carries `app0:resources` (app resources + borealis fonts) and `app0:module` (the PVR_PSP2 GLES driver borealis loads at start).
+- Data: `ux0:data/Comicat` (log.txt, log_prev.txt as on the Switch).
+- Memory: extended mode (`ATTRIBUTE2=12`), `_newlib_heap_size_user` 220 MiB and `sceLibcHeapSize` 24 MiB (the GLES driver allocates from the libc heap), set in `src/app/main.cpp`.
+- Platform code is `#ifdef __PSV__`; desktop-only code is `#if !defined(__SWITCH__) && !defined(__PSV__)`. vitasdk's `dirent` has no `d_type` (use `SCE_S_ISDIR(e->d_stat.st_mode)`).
+- Online update: the PSV build looks for a `Comicat.vpk` release asset, downloads it to `ux0:data/Comicat/` and asks the user to install it with VitaShell (a VPK cannot replace itself).
+
 ## Controls
 
 | Where | Button | Action |

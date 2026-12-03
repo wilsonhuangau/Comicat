@@ -129,7 +129,7 @@ ReaderView::ReaderView(ReaderArgs a) : Box(Axis::COLUMN), args(std::move(a)) {
         if (!overlay) zoomReset();
         return true;
     }, true);
-#ifndef __SWITCH__
+#if !defined(__SWITCH__) && !defined(__PSV__)
     registerAction(BrlsKeyCombination(BRLS_KBD_KEY_SPACE), [this](View*) {
         stepPage(1);
         return true;

@@ -51,6 +51,8 @@ std::string dataRoot() {
     static std::string root = [] {
 #ifdef __SWITCH__
         return std::string("sdmc:/switch/Comicat");
+#elif defined(__PSV__)
+        return std::string("ux0:data/Comicat");
 #else
         if (const char* env = getenv("COMICAT_HOME")) return std::string(env);
         const char* home = getenv("HOME");
@@ -68,7 +70,11 @@ void init() {
     mkdir(root.c_str(), 0777);
     // A CA bundle is optional: the core runs without one (no verification) when none is given.
     std::string ca;
+#ifdef __PSV__
+    for (const char* p : {"ux0:data/Comicat/cacert.pem", "app0:resources/nxzoo/cacert.pem"}) {
+#else
     for (const char* p : {"sdmc:/switch/Comicat/cacert.pem", "romfs:/cacert.pem"}) {
+#endif
         struct stat st;
         if (stat(p, &st) == 0) {
             ca = p;

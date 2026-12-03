@@ -53,6 +53,14 @@ Comicat is part of the [NX Zoo](https://wilsonhuangau.github.io/nx-zoo/en/) seri
 
 If you used YomiNX before, Comicat moves its library, history and downloads from `/switch/YomiNX/` to `/switch/Comicat/` on first launch and deletes the old `YomiNX.nro`.
 
+### PS Vita (experimental)
+
+Comicat also builds for the PS Vita (after wiliwili's PSV port). It has **not been tested on real hardware yet**. You need a hacked Vita (HENkaku / Ensō) with VitaShell.
+
+1. Build `build-psv/Comicat.vpk` with `tools/build_psv.sh` (not in Releases yet).
+2. Copy the VPK to the Vita and install it from VitaShell.
+3. Data is kept in `ux0:data/Comicat`.
+
 <a id="help"></a>
 ## Help
 
